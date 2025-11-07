@@ -35,7 +35,7 @@ class ProductsRemoteDataSourceImpl implements ProductsRemoteDataSource {
 
   @override
   HttpResult<ProductModel> getProductById(int productId) async {
-    final String path = productId == 2 ? 'prod' : 'products';
+    const String path = 'products';
 
     final result = await client.get<Map<String, dynamic>>('/$path/$productId');
 
