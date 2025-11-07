@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:dartz/dartz.dart';
-import 'package:reading_api_data_dart/core/config/app_config.dart';
+import 'package:reading_api_data_dart/core/config/fake_store_api_app_config.dart';
 import 'package:reading_api_data_dart/core/costants/defautl_error.dart';
 import 'package:reading_api_data_dart/core/error/failure.dart';
 import 'package:reading_api_data_dart/core/network/network.dart';
@@ -11,9 +11,9 @@ class DioClient implements HttpClient {
           dio ??
           Dio(
             BaseOptions(
-              baseUrl: AppConfig().baseUrl,
+              baseUrl: FakeStoreApiAppConfig().baseUrl,
               connectTimeout: Duration(
-                seconds: int.parse(AppConfig().connectTimeout),
+                seconds: FakeStoreApiAppConfig().connectTimeout,
               ),
             ),
           );

@@ -2,7 +2,6 @@
 # Documentación: https://dart.dev/tools/analysis
 # Paquete de reglas: https://pub.dev/packages/flutter_lints
 
-include: package:flutter_lints/flutter.yaml
 
 analyzer:
   exclude:

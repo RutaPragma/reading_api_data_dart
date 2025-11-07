@@ -17,6 +17,7 @@ class Product {
   final String category;
   final String image;
   final Rating? rating;
+  
 
   @override
   String toString() {
@@ -32,5 +33,17 @@ class Product {
     "image": "$image",
     "rating": $rating
   }''';
+  }
+
+  static Map<String, dynamic> toMap(Product product) {
+    return {
+      'id': product.id,
+      'title': product.title,
+      'price': product.price,
+      'description': product.description,
+      'category': product.category,
+      'imageUrl': product.image,
+      'rating': Rating.toMap(product.rating)['rate'],
+    };
   }
 }

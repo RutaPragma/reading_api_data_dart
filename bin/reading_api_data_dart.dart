@@ -1,11 +1,11 @@
 import 'dart:io';
-import 'package:reading_api_data_dart/core/config/app_config.dart';
+import 'package:reading_api_data_dart/core/config/fake_store_api_app_config.dart';
 import 'package:reading_api_data_dart/core/logger/app_logger.dart';
 import 'package:reading_api_data_dart/presentation/presentation.dart';
 import 'package:reading_api_data_dart/presentation/state/provider/product/product_providers_module.dart';
 
 void main() async {
-  AppConfig().initialize();
+  FakeStoreApiAppConfig().initialize(baseUrl: '', connectTimeout: 10);
 
   final productContainer = productModuleContainer;
   final productsNotifier = productContainer.read(
@@ -23,7 +23,6 @@ void main() async {
   AppLogger.info('App Dart en consola iniciada!');
 
   while (true) {
-
     AppLogger.debug('''
     Menu fakestoreapi:
 
@@ -47,8 +46,10 @@ void main() async {
         await productsNotifier.loadProductById(int.parse(id));
         break;
       case '3':
-
-        final title = inputText('Ingrese título de producto', defaultValue: 'Mause Gamer');
+        final title = inputText(
+          'Ingrese título de producto',
+          defaultValue: 'Mause Gamer',
+        );
         await productsNotifier.createProduct(title);
         break;
       case '4':
@@ -69,7 +70,9 @@ void main() async {
 }
 
 String inputText(String message, {String defaultValue = ''}) {
-  stdout.write('$message [${defaultValue.isNotEmpty ? defaultValue : '...'}]: ');
+  stdout.write(
+    '$message [${defaultValue.isNotEmpty ? defaultValue : '...'}]: ',
+  );
   final value = stdin.readLineSync();
   return value != null && value.isNotEmpty ? value : defaultValue;
 }

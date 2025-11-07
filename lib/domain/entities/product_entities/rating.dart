@@ -13,4 +13,8 @@ class Rating {
       "count": $count
     }''';
   }
+
+  static Map<String, dynamic> toMap(Rating? rating) {
+    return {'rate': rating?.rate, 'count': rating?.count};
+  }
 }
